@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsTemplate",
+  "version": "4.0.1",
+  "homepage_url": "https://xpertswp.com",
+  "author": "XpertsWP",
+  "description": "WhatsTemplate — professional WhatsApp Web message templates with AI rewrite, multi-language UI, reminders & insights.",
+  "permissions": ["storage", "activeTab", "contextMenus", "alarms", "notifications"],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://api.openai.com/*",
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "WhatsTemplate",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Open WhatsTemplate"
+    },
+    "open-quick-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Space",
+        "mac": "Command+Shift+Space"
+      },
+      "description": "Open Quick Panel on WhatsApp Web"
+    },
+    "insert-template-1": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+1",
+        "mac": "Command+Shift+1"
+      },
+      "description": "Insert pinned template #1"
+    },
+    "insert-template-2": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+2",
+        "mac": "Command+Shift+2"
+      },
+      "description": "Insert pinned template #2"
+    },
+    "insert-template-3": {
+      "description": "Insert pinned template #3"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["https://web.whatsapp.com/*"]
+    }
+  ]
+}
