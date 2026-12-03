@@ -1,4 +1,4 @@
-![WhatsTemplate Chrome Extension Banner](whatstemplate-chrome-extension-banner.png)
+![WhatsTemplate Chrome Extension Banner](WhatsTemplate%20Chrome%20Extension%20Banner.png)
 
 <p align="center">
   <img src="whatstemplate_icon.png" alt="XpertsWP" width="120" />
