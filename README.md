@@ -1,4 +1,4 @@
-![Gym Management System](WhatsTemplate-Chrome-Extension-Banner.png)
+![WhatsTemplate Chrome Extension Banner](whatstemplate-chrome-extension-banner.png)
 
 <p align="center">
   <img src="whatstemplate_icon.png" alt="XpertsWP" width="120" />
