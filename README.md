@@ -1,5 +1,3 @@
-![WhatsTemplate Chrome Extension Banner](WhatsTemplate%20Chrome%20Extension%20Banner.png)
-
 <p align="center">
   <img src="whatstemplate_icon.png" alt="XpertsWP" width="120" />
 </p>
@@ -23,6 +21,8 @@
   <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20Groq%20%7C%20OpenAI-8E75B2?style=flat-square" alt="AI" />
   <img src="https://img.shields.io/badge/i18n-EN%20%7C%20UR%20%7C%20AR%20%7C%20HI-orange?style=flat-square" alt="i18n" />
 </p>
+
+![WhatsTemplate Chrome Extension Banner](WhatsTemplate%20Chrome%20Extension%20Banner.png)
 
 ---
 
