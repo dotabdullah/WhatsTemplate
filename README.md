@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/xpertswp-logo.png" alt="XpertsWP" width="120" />
+  <img src="whatstemplate_icon.png" alt="XpertsWP" width="120" />
 </p>
 
 <h1 align="center">WhatsTemplate</h1>
