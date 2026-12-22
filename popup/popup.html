@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsTemplate</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="onboarding" class="onboarding hidden">
+    <div class="onboarding-card">
+      <h2>Welcome to WhatsTemplate 👋</h2>
+      <p>Save repeated messages and insert them with one click on WhatsApp Web.</p>
+      <ol>
+        <li>Click <strong>+ New</strong> to create a template</li>
+        <li>Use variables like <code>{name}</code></li>
+        <li>Set a snippet (e.g. <code>/intro</code>)</li>
+        <li>Use the green 📝 button on WhatsApp Web</li>
+      </ol>
+      <button id="btnFinishOnboarding" class="btn-primary">Get Started</button>
+    </div>
+  </div>
+
+  <header>
+    <h1 data-i18n="title">WhatsTemplate</h1>
+    <div class="header-actions">
+      <button id="btnUndo" class="btn-secondary" title="Undo">↩️</button>
+      <button id="btnTheme" class="btn-secondary" title="Theme">🌓</button>
+      <button id="btnInsights" class="btn-secondary" title="Insights">📊</button>
+      <button id="btnSettings" class="btn-secondary" title="Settings">⚙️</button>
+      <button id="btnImport" class="btn-secondary" data-i18n="import">Import</button>
+      <button id="btnExport" class="btn-secondary" data-i18n="export">Export</button>
+      <button id="btnNew" class="btn-primary" data-i18n="new">+ New</button>
+    </div>
+  </header>
+
+  <!-- Insights Dashboard -->
+  <section id="insightsPanel" class="card hidden">
+    <h3 class="section-title" data-i18n="insights">Insights</h3>
+    <div id="insightsContent" class="insights-dashboard"></div>
+    <div style="margin-top:12px;">
+      <h4 class="section-title" style="font-size:13px;" data-i18n="reminders">Reminders</h4>
+      <div id="remindersList" class="reminders-list"></div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+        <input id="reminderMsg" type="text" placeholder="Follow up with client..." style="flex:1;min-width:120px;" />
+        <input id="reminderWhen" type="datetime-local" style="width:160px;" />
+        <button id="btnAddReminder" class="btn-primary" data-i18n="addReminder">Add</button>
+      </div>
+    </div>
+    <div class="form-actions" style="margin-top:10px;">
+      <button id="btnCloseInsights" class="btn-secondary" data-i18n="close">Close</button>
+    </div>
+  </section>
+
+  <section id="settingsPanel" class="card hidden">
+    <h3 class="section-title" data-i18n="settings">Settings</h3>
+
+    <label class="label" data-i18n="language">Language</label>
+    <select id="settingLanguage" style="width:100%;margin-bottom:10px;">
+      <option value="en">English</option>
+      <option value="ur">اردو (Urdu)</option>
+      <option value="ar">العربية (Arabic)</option>
+      <option value="hi">हिन्दी (Hindi)</option>
+    </select>
+
+    <label class="label" data-i18n="yourName">Your name ({myname})</label>
+    <input id="settingMyName" type="text" placeholder="e.g. Abdullah Shahzad" />
+
+    <label class="label" style="margin-top:10px;" data-i18n="signature">Signature</label>
+    <textarea id="settingSignature" rows="2" placeholder="Best regards,&#10;Your Name"></textarea>
+
+    <label class="checkbox-label">
+      <input type="checkbox" id="settingAppendSignature" />
+      <span data-i18n="autoAppend">Auto-append signature when inserting</span>
+    </label>
+
+    <label class="label" style="margin-top:12px;" data-i18n="fabPosition">Floating Button Position</label>
+    <select id="settingFabPosition" style="width:100%;margin-bottom:10px;">
+      <option value="right" data-i18n="right">Right</option>
+      <option value="left" data-i18n="left">Left</option>
+      <option value="bottom" data-i18n="bottom">Bottom Center</option>
+    </select>
+
+    <label class="label" data-i18n="density">UI Density</label>
+    <select id="settingDensity" style="width:100%;margin-bottom:10px;">
+      <option value="comfortable" data-i18n="comfortable">Comfortable</option>
+      <option value="compact" data-i18n="compact">Compact</option>
+    </select>
+
+    <label class="checkbox-label">
+      <input type="checkbox" id="settingQuickBar" checked />
+      <span data-i18n="quickBar">Show Quick Reply Bar on WhatsApp Web</span>
+    </label>
+
+    <label class="checkbox-label">
+      <input type="checkbox" id="settingHideSecondary" />
+      <span data-i18n="hideSecondary">Hide secondary buttons</span>
+    </label>
+
+    <label class="label" style="margin-top:12px;" data-i18n="aiProvider">AI Provider</label>
+    <select id="settingAiProvider" style="width:100%;margin-bottom:6px;">
+      <option value="gemini">Google Gemini (free tier)</option>
+      <option value="groq">Groq (fast & free tier)</option>
+      <option value="openai">OpenAI</option>
+    </select>
+    <label class="label" data-i18n="aiApiKey">AI API Key (optional)</label>
+    <input id="settingAiKey" type="password" placeholder="AIza... / gsk_... / sk-..." />
+    <p class="small-hint" data-i18n="aiKeyHint">Gemini, Groq or OpenAI key for real AI rewrite</p>
+
+    <label class="label" style="margin-top:12px;" data-i18n="customVars">Custom Variables</label>
+    <div id="customVarsList" class="custom-vars-list"></div>
+    <div style="display:flex;gap:6px;margin-top:6px;">
+      <input id="newVarKey" type="text" placeholder="key" style="flex:1;" />
+      <input id="newVarValue" type="text" placeholder="value" style="flex:1;" />
+      <button id="btnAddVar" class="btn-primary" style="padding:6px 10px;">Add</button>
+    </div>
+
+    <div style="margin-top:14px;">
+      <label class="label" data-i18n="manageCategories">Manage Categories</label>
+      <div id="categoryManager" class="category-manager"></div>
+    </div>
+
+    <div class="form-actions" style="margin-top:12px;">
+      <button id="btnSaveSettings" class="btn-primary" data-i18n="saveSettings">Save Settings</button>
+      <button id="btnCloseSettings" class="btn-secondary" data-i18n="close">Close</button>
+    </div>
+  </section>
+
+  <input type="file" id="importFile" accept=".json,.txt,.md,application/json,text/plain" hidden />
+
+  <div id="insightsBar" class="insights-bar hidden"></div>
+
+  <div id="filters" class="filters">
+    <input id="searchInput" type="text" data-i18n-placeholder="search" placeholder="Search templates..." />
+    <select id="categoryFilter"><option value="">All Categories</option></select>
+    <select id="folderFilter"><option value="">All Folders</option></select>
+    <select id="sortSelect">
+      <option value="recent">Recent</option>
+      <option value="used">Most Used</option>
+      <option value="name">Name A-Z</option>
+      <option value="created">Date Created</option>
+    </select>
+  </div>
+
+  <section id="formSection" class="card hidden">
+    <input id="tplTitle" type="text" data-i18n-placeholder="templateName" placeholder="Template name" maxlength="60" />
+    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+      <input id="tplFolder" type="text" data-i18n-placeholder="folder" placeholder="Folder" list="folderList" style="flex:1;min-width:100px;" />
+      <input id="tplCategory" type="text" data-i18n-placeholder="category" placeholder="Category" list="categoryList" style="flex:1;min-width:100px;" />
+      <input id="tplSnippet" type="text" data-i18n-placeholder="snippet" placeholder="Snippet (/intro)" style="width:100px;" />
+      <datalist id="folderList"></datalist>
+      <datalist id="categoryList"></datalist>
+    </div>
+    <label class="label" data-i18n="notes">Notes / Description</label>
+    <input id="tplNotes" type="text" placeholder="e.g. Cold outreach" maxlength="120" />
+    <label class="checkbox-label" style="margin-bottom:8px;">
+      <input type="checkbox" id="tplDefaultSend" />
+      <span data-i18n="defaultSend">Default action: Insert & Send</span>
+    </label>
+
+    <div class="toolbar">
+      <button type="button" class="fmt-btn" data-fmt="bold"><b>B</b></button>
+      <button type="button" class="fmt-btn" data-fmt="italic"><i>I</i></button>
+      <button type="button" class="fmt-btn" data-fmt="strike"><s>S</s></button>
+      <button type="button" class="fmt-btn" data-fmt="mono">⟨/⟩</button>
+      <span class="toolbar-sep"></span>
+      <button type="button" class="fmt-btn" data-fmt="ul">•</button>
+      <button type="button" class="fmt-btn" data-fmt="ol">1.</button>
+      <span class="toolbar-sep"></span>
+      <button type="button" class="fmt-btn" id="btnEmoji">😊</button>
+      <span class="toolbar-sep"></span>
+      <button type="button" class="fmt-btn" id="btnAI" data-i18n="improve">✨ Improve</button>
+    </div>
+    <div id="aiMenu" class="ai-menu hidden">
+      <button data-style="formal" data-i18n="formal">Make Formal</button>
+      <button data-style="friendly" data-i18n="friendly">Make Friendlier</button>
+      <button data-style="shorter" data-i18n="shorter">Make Shorter</button>
+      <button data-style="professional" data-i18n="professional">Make Professional</button>
+    </div>
+    <div id="emojiPicker" class="emoji-picker hidden">
+      <span data-emoji="😀">😀</span><span data-emoji="😁">😁</span><span data-emoji="😂">😂</span>
+      <span data-emoji="😊">😊</span><span data-emoji="😍">😍</span><span data-emoji="🥰">🥰</span>
+      <span data-emoji="😎">😎</span><span data-emoji="🤔">🤔</span><span data-emoji="🙌">🙌</span>
+      <span data-emoji="👍">👍</span><span data-emoji="🙏">🙏</span><span data-emoji="🔥">🔥</span>
+      <span data-emoji="✨">✨</span><span data-emoji="💯">💯</span><span data-emoji="🎉">🎉</span>
+      <span data-emoji="❤️">❤️</span><span data-emoji="✅">✅</span><span data-emoji="⭐">⭐</span>
+      <span data-emoji="🚀">🚀</span><span data-emoji="💼">💼</span><span data-emoji="💻">💻</span>
+    </div>
+
+    <div class="textarea-wrapper">
+      <textarea id="tplBody" rows="5" placeholder="Write your message...&#10;&#10;{name} {date} {time} {myname}"></textarea>
+      <ul id="suggestions" class="suggestions hidden"></ul>
+    </div>
+
+    <div class="preview-box">
+      <div class="preview-label" data-i18n="livePreview">Live Preview</div>
+      <div id="livePreview" class="preview-content"></div>
+    </div>
+
+    <div class="form-actions">
+      <button id="btnSave" class="btn-primary" data-i18n="save">Save</button>
+      <button id="btnCancel" class="btn-secondary" data-i18n="cancel">Cancel</button>
+    </div>
+  </section>
+
+  <ul id="templateList"></ul>
+
+  <footer>
+    <p class="small">Ctrl+Shift+Space panel • Ctrl+Shift+1/2 pinned • /snippet + space</p>
+    <p class="brand-line">by <a href="https://xpertswp.com" target="_blank" rel="noopener">XpertsWP</a> · <a href="mailto:info@xpertswp.com">info@xpertswp.com</a></p>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
